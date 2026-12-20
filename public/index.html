@@ -1,0 +1,36 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ふたりのゲームスタジオ</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}body{margin:auto;width:min(94%,940px);background:radial-gradient(#e8e1d7 1px,transparent 1px) 0 0/18px 18px,#fffaf0;color:#302849;font:600 15px/1.65 system-ui,sans-serif;padding:20px 0 60px}
+header,.row,nav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:15px}button,a,input,textarea,select{font:inherit;color:inherit;padding:10px 15px;border:2px solid #302849;border-radius:14px;background:white;min-height:46px;max-width:100%}
+button,a{cursor:pointer;box-shadow:0 3px #302849;text-decoration:none}button:active{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.5}
+input,textarea,select{display:block;width:100%;margin:5px 0 14px;font-size:16px}
+textarea{font:14px/1.5 monospace;min-height:170px;resize:vertical}
+b{letter-spacing:1px}h1{font-size:clamp(24px,5vw,38px);margin:12px 0 0;line-height:1.4}h2{font-size:20px;overflow-wrap:anywhere;margin:10px 0}
+.hero,article,form{border:2px solid;border-radius:23px;box-shadow:0 5px #302849;padding:20px;background:white;margin:22px 0}
+.hero{background:#dfd9ff;position:relative;overflow:hidden}.hero svg{width:min(28%,185px);transform:rotate(8deg)}.hero div{width:68%}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}article{margin:6px 0;min-width:0}
+nav{justify-content:start;margin-bottom:15px}.on,.primary{background:#ffda62}.mint{background:#9cead0}.pink{background:#ffbfd5}
+small{font-size:13px}p{margin:8px 0}dialog{width:min(94%,500px);border:2px solid;border-radius:22px;color:inherit;padding:18px}dialog::backdrop{background:#261f40aa}
+#player{width:98vw;height:96dvh;max-width:none;max-height:none;padding:10px}
+iframe{width:100%;height:calc(100% - 65px);border:0;background:white;margin-top:10px}
+#message{background:#ffe2af;padding:8px;border-radius:12px}
+[hidden]{display:none!important}@media(max-width:520px){.hero{padding:14px}.hero div{width:100%}.hero svg{display:none}button,a{padding:9px 10px;font-size:14px}header b{font-size:13px}}
+</style>
+<header><b>✦　TWO PLAYER CLUB</b><button id="login">家族の入口</button></header>
+<section class="hero row"><div><small id="role">みんなのゲーム棚</small><h1>ふたりのゲームスタジオ</h1><p id="intro">遊びたいゲームを選んでね。</p></div>
+<svg viewBox="0 0 180 120" stroke="#302849" stroke-width="5" stroke-linejoin="round"><path d="M50 23Q20 18 14 60L7 96Q9 124 36 107L59 85H121L144 107Q172 123 173 96L166 60Q160 18 130 23Z" fill="#ff9abc"/><path d="M50 14Q20 9 14 51L7 87Q9 115 36 98L59 76H121L144 98Q172 114 173 87L166 51Q160 9 130 14Z" fill="#fff9e9"/><path fill="#85dcca" d="M39 31H51V42H62V54H51V65H39V54H28V42H39Z"/><circle cx="130" cy="55" r="9" fill="#ff9abc"/><circle cx="148" cy="35" r="9" fill="#ffda62"/><path d="M80 47v6m20 -6v6m-16 5q6 8 12 0" fill="none" stroke-linecap="round"/></svg></section>
+<div id="message" role="status" hidden></div>
+<form id="upload" hidden>
+<h2>作品を届ける</h2>
+<label>作者<select id="author"><option value="0">🍓 いちご</option><option value="1">🌙 つき</option></select></label>
+<label>作品<select id="series"></select></label>
+<label>タイトル<input id="name" required maxlength="40" placeholder="ゲームの名前"></label>
+<label>ファイルから読み込む<input type="file" id="file" accept=".txt,.htm,.html,text/plain,text/html"></label>
+<label>またはコードを貼り付ける<textarea id="code" required spellcheck="false" placeholder="ここにHTMLをまるごと貼ってね"></textarea></label>
+<p><small>画像や音も入った1枚のHTML（500KBまで）。本名・学校名・パスワードは入れないでね。</small></p>
+<div class="row"><button type="button" id="preview">試しに遊ぶ</button><button class="primary" id="send">家族に投稿</button></div></form>
+<nav id="filters"></nav><main id="cards"></main>
+<dialog id="auth"><h2>家族の入口</h2><label>家族用または保護者用の合言葉<input id="key" type="password" autocomplete="current-password"></label><p id="err"></p><div class="row"><button id="cancel">戻る</button><button class="primary" id="enter">入る</button></div></dialog>
+<dialog id="player"><div class="row"><b>プレイ中</b><button id="stop">ゲームを閉じる</button></div><div id="screen" style="display:contents"></div></dialog>
+<script src="app.js"></script></html>

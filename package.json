@@ -1,0 +1,1 @@
+{"name":"kids-game-studio","private":true,"scripts":{"test":"node test.mjs","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.70.0"}}

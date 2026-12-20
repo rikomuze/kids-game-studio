@@ -1,0 +1,10 @@
+{
+ "name": "kids-game-studio",
+ "main": "worker.mjs",
+ "compatibility_date": "2026-02-01",
+ "workers_dev": true,
+ "assets": {"directory":"./public"},
+ "d1_databases": [
+  {"binding":"DB","database_name":"studio-games","database_id":"00000000-0000-0000-0000-000000000000"}
+ ]
+}
